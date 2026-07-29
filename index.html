@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="de"><head><script>(function () { function __cleanUrls(s) { return typeof s === 'string' ? s.replace(/https?:\/\/[^\s)'"]*\/__(?:vfs|preview)__\/[^/]+\/([^\s)'"?:]*)(?:\?v=\d+)?/g, '$1') : s; } var __fwdMax = 100; var __fwdWindow = 250; var __fwdLogs = 0; var __fwdErrs = 0; var __fwdStart = Date.now(); var __fwdDropped = 0; var __fwdFlushing = false; function __emitDropped() { if (__fwdDropped <= 0) return; var d = __fwdDropped; __fwdDropped = 0; try { window.parent.postMessage({ type: 'console', method: 'warn', args: ['[Preview] suppressed ' + d + ' console message(s) — output is coming too fast (possible runaway loop).'] }, '*'); } catch (e) {} } function __fwd(method, args) { var now = Date.now(); if (now - __fwdStart > __fwdWindow) { __fwdStart = now; __fwdLogs = 0; __fwdErrs = 0; __emitDropped(); } var isErr = method === 'error'; if ((isErr ? __fwdErrs : __fwdLogs) >= __fwdMax) { __fwdDropped++; if (!__fwdFlushing) { __fwdFlushing = true; setTimeout(function () { __fwdFlushing = false; __emitDropped(); }, 0); } return; } if (isErr) { __fwdErrs++; } else { __fwdLogs++; } try { window.parent.postMessage({ type: 'console', method: method, args: args }, '*'); } catch (e) {} } var orig = { log: console.log, error: console.error, warn: console.warn, info: console.info }; ['log','error','warn','info'].forEach(function (m) { console[m] = function () { var args = Array.prototype.slice.call(arguments); __fwd(m, args.map(function (a) { try { if (a instanceof Error) return __cleanUrls(a.stack || (a.name + ': ' + a.message)); return __cleanUrls(typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a)); } catch (e) { return String(a); } })); orig[m].apply(console, args); }; }); window.addEventListener('error', function (e) { var loc = e.filename ? (' at ' + __cleanUrls(e.filename) + ':' + e.lineno) : ''; __fwd('error', [__cleanUrls(String(e.message)) + loc]); }); window.addEventListener('unhandledrejection', function (e) { var r = e.reason && e.reason.stack ? e.reason.stack : e.reason; __fwd('error', [__cleanUrls('Unhandled Promise Rejection: ' + r)]); }); var __v = Number(new URLSearchParams(location.search).get('v') || '0'); try { window.parent.postMessage({ type: 'preview-booting', version: __v }, '*'); } catch (e) {} var __sentRendered = false; function __reportRendered() { if (__sentRendered) return; __sentRendered = true; try { window.parent.postMessage({ type: 'preview-rendered', version: __v }, '*'); } catch (e) {} } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', __reportRendered); else __reportRendered(); window.addEventListener('load', __reportRendered); })();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 9 Month Anniversary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&amp;family=Lora:ital,wght@0,400;0,500;1,400&amp;family=Special+Elite&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #101B2D;
+    --navy-2: #17263D;
+    --parchment: #E4D9BE;
+    --parchment-2: #D8C9A3;
+    --ink: #1E2A2C;
+    --cream: #F2ECD9;
+    --brass: #C9A24B;
+    --wax: #8C2F2F;
+    --teal: #2F6B65;
+    --lavender: #9B7FC9;
+    --lavender-deep: #5B3E7D;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--navy);
+    color: var(--cream);
+    font-family:'Lora', serif;
+    overflow-x:hidden;
+  }
+
+  h1,h2{ font-family:'Cormorant Garamond', serif; margin:0; }
+
+  .stamp{
+    font-family:'Special Elite', monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  [contenteditable]{ outline:none; }
+  [contenteditable]:focus{
+    outline: 1px dashed var(--brass);
+    outline-offset: 6px;
+  }
+
+  .edit-hint{
+    font-family:'Special Elite', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    opacity:0.5;
+    margin-top:0.6em;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform: translateY(26px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.in-view{ opacity:1; transform:none; }
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 6vh 6vw;
+    background: radial-gradient(ellipse at 50% 30%, var(--navy-2), var(--navy) 70%);
+    overflow:hidden;
+  }
+
+  .star{
+    position:absolute;
+    width:2px; height:2px;
+    background: var(--cream);
+    border-radius:50%;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:0.1; transform: scale(0.8); }
+    50%{ opacity:1; transform: scale(1.4); }
+  }
+
+  /* Kompass in Lavender-Purple mit sanftem Pulsieren */
+  .compass{
+    position:absolute;
+    width: min(70vw, 480px);
+    height: min(70vw, 480px);
+    top: 6%;
+    left:50%;
+    transform: translateX(-50%);
+    opacity:0.25;
+    animation: spin 60s linear infinite, pulseCompass 4s ease-in-out infinite;
+  }
+  @keyframes spin{ to{ transform: translateX(-50%) rotate(360deg); } }
+  @keyframes pulseCompass{
+    0%, 100% { filter: drop-shadow(0 0 8px rgba(155,127,201,0.2)); }
+    50% { filter: drop-shadow(0 0 22px rgba(155,127,201,0.6)); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    animation: floatTitle 6s ease-in-out infinite;
+  }
+  @keyframes floatTitle{
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .hero-title{
+    font-size: clamp(2.2rem, 7.5vw, 4.8rem);
+    font-weight:700;
+    letter-spacing: 0.01em;
+    text-shadow: 0 4px 40px rgba(155,127,201,0.65);
+  }
+
+  .hero-sub{
+    margin-top:1.4rem;
+    display:inline-block;
+    border: 1px solid var(--lavender);
+    color: var(--lavender);
+    padding: 0.4em 0.9em;
+    font-size: 0.75rem;
+    background: rgba(155,127,201,0.05);
+  }
+
+  /* ================= LETTER ================= */
+  .letter{
+    background: var(--parchment);
+    color: var(--ink);
+    padding: 12vh 6vw 14vh;
+    display:flex;
+    justify-content:center;
+  }
+
+  .journal-page{
+    max-width: 620px;
+    width:100%;
+    background: rgba(255,255,255,0.25);
+    border: 1px solid rgba(91,62,125,0.3);
+    padding: clamp(1.6rem, 5vw, 3.2rem);
+    position:relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: transform 0.4s ease;
+  }
+  .journal-page:hover {
+    transform: translateY(-3px);
+  }
+
+  .chapter-label{
+    font-family:'Special Elite', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lavender-deep);
+    margin-bottom: 1.6rem;
+  }
+
+  .love-text{
+    font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+    line-height:1.85;
+    white-space:pre-wrap;
+  }
+
+  .signature{
+    margin-top: 2.2rem;
+    font-family:'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--lavender-deep);
+  }
+
+  .handwritten{
+    font-family:'Caveat', cursive;
+    font-size: 1.9rem;
+    font-weight:700;
+  }
+
+  /* ================= GALLERY ================= */
+  .gallery{
+    background: linear-gradient(var(--navy-2), var(--navy));
+    padding: 12vh 6vw 10vh;
+  }
+
+  /* Part Two in reiner weißer Farbe mit leuchtendem Schimmer */
+  .gallery .chapter-label{ 
+    color: #FFFFFF; 
+    text-align: center; 
+    margin-bottom: 2.2rem; 
+    text-shadow: 0 0 12px rgba(255,255,255,0.4);
+  }
+
+  .countdown-box{
+    max-width: 640px;
+    margin: 0 auto;
+    text-align:center;
+    background: rgba(155,127,201,0.07);
+    border: 1px solid rgba(155,127,201,0.35);
+    padding: clamp(1.8rem, 5vw, 3rem);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: floatBox 7s ease-in-out infinite;
+  }
+  @keyframes floatBox {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .countdown-label{
+    font-family:'Special Elite', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--lavender);
+    margin: 0 0 1.8rem;
+    line-height: 1.6;
+  }
+  
+  .countdown-label .break-line {
+    display: block;
+    margin-top: 0.3rem;
+  }
+
+  .countdown-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+  }
+
+  .countdown-cell{
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(155,127,201,0.3);
+    padding: 1rem 0.4rem;
+    transition: all 0.3s ease;
+  }
+  .countdown-cell:hover {
+    background: rgba(155,127,201,0.12);
+    border-color: var(--lavender);
+    transform: scale(1.03);
+  }
+  .countdown-cell span{
+    display:block;
+    font-family: 'Lora', serif;
+    font-size: clamp(1.5rem, 5vw, 2.3rem);
+    font-weight: 500;
+    color: var(--cream);
+    line-height:1;
+  }
+  .countdown-cell small{
+    font-family:'Special Elite', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--lavender);
+    opacity:0.85;
+  }
+
+  .countdown-done{
+    margin-top: 1.6rem;
+    font-family:'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.6rem;
+    color: var(--lavender);
+  }
+
+  .save-wrap{
+    text-align:center;
+    margin-top: 5rem;
+  }
+
+  #saveBtn{
+    font-family:'Special Elite', monospace;
+    letter-spacing: 0.08em;
+    background: transparent;
+    color: var(--brass);
+    border: 1px solid var(--brass);
+    padding: 0.9em 1.6em;
+    font-size: 0.8rem;
+    cursor:pointer;
+    transition: all 0.3s ease;
+  }
+  #saveBtn:hover{ background: var(--brass); color: var(--navy); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(201,162,75,0.3); }
+  #saveBtn:focus-visible{ outline: 2px solid var(--cream); outline-offset: 4px; }
+
+  .save-hint{
+    margin-top: 0.9rem;
+    font-size: 0.7rem;
+    opacity:0.55;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <!-- Kompass in Lavendel-Farbe -->
+    <svg class="compass" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="90" fill="none" stroke="#9B7FC9" stroke-width="1.5"></circle>
+      <circle cx="100" cy="100" r="68" fill="none" stroke="#9B7FC9" stroke-width="1"></circle>
+      <line x1="100" y1="6" x2="100" y2="28" stroke="#9B7FC9" stroke-width="2"></line>
+      <line x1="100" y1="172" x2="100" y2="194" stroke="#9B7FC9" stroke-width="2"></line>
+      <line x1="6" y1="100" x2="28" y2="100" stroke="#9B7FC9" stroke-width="2"></line>
+      <line x1="172" y1="100" x2="194" y2="100" stroke="#9B7FC9" stroke-width="2"></line>
+      <polygon points="100,38 113,100 100,162 87,100" fill="#9B7FC9"></polygon>
+    </svg>
+
+    <div class="hero-content">
+      <h1 class="hero-title">Happy 9 Month Anniversary!</h1>
+      <div class="hero-sub stamp">sukhman &amp; skye</div>
+    </div>
+  <span class="star" style="top: 80.2692%; left: 80.0578%; animation-delay: 2.63116s; animation-duration: 3.32861s;"></span><span class="star" style="top: 32.43%; left: 25.3615%; animation-delay: 2.89483s; animation-duration: 3.80677s;"></span><span class="star" style="top: 95.221%; left: 20.3749%; animation-delay: 1.88147s; animation-duration: 2.5019s;"></span><span class="star" style="top: 70.5234%; left: 41.3676%; animation-delay: 3.33139s; animation-duration: 3.17963s;"></span><span class="star" style="top: 11.968%; left: 62.4841%; animation-delay: 1.75717s; animation-duration: 3.9438s;"></span><span class="star" style="top: 43.129%; left: 57.1854%; animation-delay: 2.775s; animation-duration: 3.37162s;"></span><span class="star" style="top: 17.5395%; left: 1.04762%; animation-delay: 1.70167s; animation-duration: 4.13604s;"></span><span class="star" style="top: 18.4942%; left: 52.2361%; animation-delay: 1.31405s; animation-duration: 2.33888s;"></span><span class="star" style="top: 94.0139%; left: 77.8797%; animation-delay: 1.94691s; animation-duration: 4.39169s;"></span><span class="star" style="top: 3.88715%; left: 69.3333%; animation-delay: 2.38939s; animation-duration: 3.12178s;"></span><span class="star" style="top: 99.1664%; left: 40.6683%; animation-delay: 3.43792s; animation-duration: 2.59467s;"></span><span class="star" style="top: 3.24815%; left: 16.5221%; animation-delay: 3.07531s; animation-duration: 4.95851s;"></span><span class="star" style="top: 52.6931%; left: 84.6616%; animation-delay: 2.79173s; animation-duration: 4.77341s;"></span><span class="star" style="top: 51.1343%; left: 5.74997%; animation-delay: 0.874408s; animation-duration: 3.71587s;"></span><span class="star" style="top: 81.4259%; left: 44.0451%; animation-delay: 3.391s; animation-duration: 3.15311s;"></span><span class="star" style="top: 6.99361%; left: 94.8358%; animation-delay: 0.0191393s; animation-duration: 2.0249s;"></span><span class="star" style="top: 2.51837%; left: 92.7136%; animation-delay: 0.89934s; animation-duration: 2.07016s;"></span><span class="star" style="top: 81.0934%; left: 4.77467%; animation-delay: 1.97984s; animation-duration: 3.67465s;"></span><span class="star" style="top: 81.5362%; left: 4.45465%; animation-delay: 0.647181s; animation-duration: 4.93827s;"></span><span class="star" style="top: 71.6175%; left: 88.1198%; animation-delay: 0.763082s; animation-duration: 2.58251s;"></span><span class="star" style="top: 21.1141%; left: 39.3469%; animation-delay: 2.44776s; animation-duration: 3.08641s;"></span><span class="star" style="top: 53.5322%; left: 11.3272%; animation-delay: 3.20736s; animation-duration: 3.06332s;"></span><span class="star" style="top: 41.7894%; left: 10.4475%; animation-delay: 1.04474s; animation-duration: 2.02096s;"></span><span class="star" style="top: 80.3458%; left: 93.6977%; animation-delay: 1.09658s; animation-duration: 3.18845s;"></span><span class="star" style="top: 55.1671%; left: 66.7593%; animation-delay: 1.45409s; animation-duration: 3.89261s;"></span><span class="star" style="top: 36.5992%; left: 12.0726%; animation-delay: 3.22343s; animation-duration: 4.63603s;"></span><span class="star" style="top: 43.8857%; left: 1.6192%; animation-delay: 2.3002s; animation-duration: 2.10632s;"></span><span class="star" style="top: 45.4217%; left: 86.1879%; animation-delay: 0.464126s; animation-duration: 3.18667s;"></span><span class="star" style="top: 87.0001%; left: 85.7663%; animation-delay: 3.02614s; animation-duration: 3.89302s;"></span><span class="star" style="top: 11.8888%; left: 23.2243%; animation-delay: 2.38884s; animation-duration: 2.16547s;"></span><span class="star" style="top: 36.8194%; left: 9.77266%; animation-delay: 2.88765s; animation-duration: 4.80269s;"></span><span class="star" style="top: 66.102%; left: 62.307%; animation-delay: 0.337437s; animation-duration: 4.58534s;"></span><span class="star" style="top: 90.0262%; left: 19.475%; animation-delay: 1.90978s; animation-duration: 3.55458s;"></span><span class="star" style="top: 59.3569%; left: 78.9842%; animation-delay: 0.658554s; animation-duration: 3.02871s;"></span><span class="star" style="top: 76.6553%; left: 33.2828%; animation-delay: 1.32639s; animation-duration: 3.41721s;"></span><span class="star" style="top: 7.06444%; left: 95.6726%; animation-delay: 2.87066s; animation-duration: 3.04241s;"></span><span class="star" style="top: 36.6768%; left: 34.4717%; animation-delay: 0.956313s; animation-duration: 3.04191s;"></span><span class="star" style="top: 23.5401%; left: 33.5626%; animation-delay: 0.897112s; animation-duration: 4.94767s;"></span><span class="star" style="top: 32.5132%; left: 33.8092%; animation-delay: 1.67528s; animation-duration: 2.19458s;"></span><span class="star" style="top: 94.4266%; left: 25.9026%; animation-delay: 1.80704s; animation-duration: 4.5411s;"></span><span class="star" style="top: 33.4911%; left: 38.8809%; animation-delay: 3.47707s; animation-duration: 2.76567s;"></span><span class="star" style="top: 29.846%; left: 89.0244%; animation-delay: 2.4559s; animation-duration: 3.06502s;"></span><span class="star" style="top: 42.2798%; left: 26.1997%; animation-delay: 3.08771s; animation-duration: 4.94088s;"></span><span class="star" style="top: 64.0973%; left: 30.2685%; animation-delay: 3.0576s; animation-duration: 4.10433s;"></span><span class="star" style="top: 62.5071%; left: 67.5173%; animation-delay: 2.99165s; animation-duration: 2.22629s;"></span><span class="star" style="top: 1.8259%; left: 2.71629%; animation-delay: 2.53641s; animation-duration: 2.09911s;"></span><span class="star" style="top: 26.7688%; left: 21.7565%; animation-delay: 1.54443s; animation-duration: 3.23899s;"></span><span class="star" style="top: 96.4237%; left: 9.033%; animation-delay: 3.36513s; animation-duration: 2.91623s;"></span><span class="star" style="top: 83.4917%; left: 77.408%; animation-delay: 1.37273s; animation-duration: 3.58356s;"></span><span class="star" style="top: 6.2733%; left: 72.5985%; animation-delay: 0.710419s; animation-duration: 4.25633s;"></span><span class="star" style="top: 5.31117%; left: 43.5366%; animation-delay: 1.85702s; animation-duration: 3.36039s;"></span><span class="star" style="top: 37.0637%; left: 10.7021%; animation-delay: 3.43805s; animation-duration: 3.49936s;"></span><span class="star" style="top: 75.8676%; left: 22.2874%; animation-delay: 1.01568s; animation-duration: 3.891s;"></span><span class="star" style="top: 41.1573%; left: 83.9381%; animation-delay: 2.2969s; animation-duration: 2.46474s;"></span><span class="star" style="top: 32.5593%; left: 32.9404%; animation-delay: 3.13788s; animation-duration: 4.20133s;"></span><span class="star" style="top: 92.2395%; left: 64.8147%; animation-delay: 2.2846s; animation-duration: 3.67794s;"></span><span class="star" style="top: 3.81587%; left: 59.6991%; animation-delay: 0.000647289s; animation-duration: 4.67247s;"></span><span class="star" style="top: 25.6885%; left: 22.8642%; animation-delay: 3.49799s; animation-duration: 4.27227s;"></span><span class="star" style="top: 98.678%; left: 63.2831%; animation-delay: 1.1962s; animation-duration: 2.95916s;"></span><span class="star" style="top: 41.1511%; left: 39.5481%; animation-delay: 0.487975s; animation-duration: 3.69113s;"></span><span class="star" style="top: 50.261%; left: 72.9207%; animation-delay: 2.55097s; animation-duration: 4.0754s;"></span><span class="star" style="top: 0.573941%; left: 68.761%; animation-delay: 1.3273s; animation-duration: 4.20261s;"></span><span class="star" style="top: 30.8941%; left: 15.4208%; animation-delay: 0.619341s; animation-duration: 3.55887s;"></span><span class="star" style="top: 67.5673%; left: 86.4695%; animation-delay: 0.253035s; animation-duration: 3.40141s;"></span><span class="star" style="top: 32.3283%; left: 22.0884%; animation-delay: 3.42293s; animation-duration: 2.7134s;"></span><span class="star" style="top: 10.6751%; left: 58.0701%; animation-delay: 0.272461s; animation-duration: 3.45478s;"></span><span class="star" style="top: 74.4499%; left: 3.86573%; animation-delay: 3.21686s; animation-duration: 2.00802s;"></span><span class="star" style="top: 86.6468%; left: 85.5094%; animation-delay: 0.666044s; animation-duration: 3.73843s;"></span><span class="star" style="top: 20.903%; left: 53.8316%; animation-delay: 2.4677s; animation-duration: 3.19898s;"></span><span class="star" style="top: 65.6001%; left: 80.6979%; animation-delay: 2.31414s; animation-duration: 2.24042s;"></span><span class="star" style="top: 3.65009%; left: 8.86865%; animation-delay: 1.30261s; animation-duration: 4.87788s;"></span><span class="star" style="top: 8.56843%; left: 58.4908%; animation-delay: 2.3834s; animation-duration: 2.97014s;"></span><span class="star" style="top: 14.5958%; left: 56.9743%; animation-delay: 2.07871s; animation-duration: 2.59812s;"></span><span class="star" style="top: 0.988518%; left: 81.3158%; animation-delay: 2.63893s; animation-duration: 4.81699s;"></span><span class="star" style="top: 7.76714%; left: 58.3403%; animation-delay: 2.4341s; animation-duration: 4.81765s;"></span><span class="star" style="top: 84.1433%; left: 51.1166%; animation-delay: 1.73309s; animation-duration: 3.66636s;"></span><span class="star" style="top: 72.9818%; left: 11.4105%; animation-delay: 2.41118s; animation-duration: 4.83203s;"></span><span class="star" style="top: 11.8875%; left: 92.6943%; animation-delay: 0.0593357s; animation-duration: 2.67034s;"></span><span class="star" style="top: 59.2367%; left: 2.97116%; animation-delay: 2.78944s; animation-duration: 3.25903s;"></span><span class="star" style="top: 77.4725%; left: 50.2178%; animation-delay: 2.78451s; animation-duration: 4.35991s;"></span><span class="star" style="top: 52.1282%; left: 58.6216%; animation-delay: 3.12308s; animation-duration: 3.39886s;"></span><span class="star" style="top: 19.3094%; left: 77.4777%; animation-delay: 2.58165s; animation-duration: 2.77755s;"></span><span class="star" style="top: 46.3024%; left: 66.1731%; animation-delay: 1.18175s; animation-duration: 4.27188s;"></span><span class="star" style="top: 67.9043%; left: 43.3588%; animation-delay: 0.337205s; animation-duration: 3.3026s;"></span><span class="star" style="top: 77.8258%; left: 27.3956%; animation-delay: 1.87529s; animation-duration: 4.79177s;"></span></section>
+
+  <!-- ================= LETTER ================= -->
+  <section class="letter">
+    <div class="journal-page reveal in-view">
+      <p class="chapter-label">part one</p>
+      <p class="love-text">Hey Skye,
+
+I can't believe it's already been 9 months! Just 3 more to go until we reach our 1 year mark. I'm so happy that we stayed together, especially after things got hard between us. I promise to always stay by your side, no matter what happens.
+
+I love absolutely everything about you: your smile, your eyes, your personality, the way you make me feel loved and all the little things that make you, you. Because I truly care about you, I hope you never hesitate to tell me when something is bothering you. I will always be here for you and will never judge you.
+
+I love you so much, Skye 💗</p>
+      <p class="signature"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px; margin-right:6px;"><polygon points="12,2 14.9,9.1 22,9.5 16.5,14.3 18.2,21.3 12,17.3 5.8,21.3 7.5,14.3 2,9.5 9.1,9.1" fill="var(--lavender)"></polygon></svg>- <span class="handwritten">sukhman</span></p>
+      
+    </div>
+  </section>
+
+  <!-- ================= GALLERY / COUNTDOWN ================= -->
+  <section class="gallery">
+    <!-- Part Two in Weiß -->
+    <p class="chapter-label stamp reveal in-view">part two</p>
+
+    <div class="countdown-box reveal in-view">
+      <p class="countdown-label">Counting down to our first anniversary<span class="break-line">November 4, 2026</span></p>
+      <div class="countdown-grid">
+        <div class="countdown-cell"><span id="cdDays">97</span><small>days</small></div>
+        <div class="countdown-cell"><span id="cdHours">10</span><small>hrs</small></div>
+        <div class="countdown-cell"><span id="cdMins">21</span><small>mins</small></div>
+        <div class="countdown-cell"><span id="cdSecs">25</span><small>secs</small></div>
+      </div>
+      <p id="cdDone" class="countdown-done" style="display:none;">happy anniversary, skye! 💜</p>
+    </div>
+
+    
+  </section>
+
+<script>
+  // ================= VISUALS & ANIMATIONS =================
+  // scatter stars in hero
+  const hero = document.getElementById('hero');
+  {let __lp0=Date.now();for(let i=0;i<85;i++){if(Date.now()-__lp0>400){throw new Error("Preview stopped: a loop ran longer than 400ms — check for an infinite loop.");}
+    const s = document.createElement('span');
+    s.className = 'star';
+    s.style.top = Math.random()*100+'%';
+    s.style.left = Math.random()*100+'%';
+    s.style.animationDelay = (Math.random()*3.5)+'s';
+    s.style.animationDuration = (2 + Math.random()*3)+'s';
+    hero.appendChild(s);
+  }}
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in-view'); });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // live countdown to the 1 year anniversary (Nov 4, 2026)
+  const anniversary = new Date('2026-11-04T00:00:00');
+  function updateCountdown(){
+    const now = new Date();
+    const diff = anniversary - now;
+    if(diff <= 0){
+      document.querySelector('.countdown-grid').style.display = 'none';
+      document.getElementById('cdDone').style.display = 'block';
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cdDays').textContent = d;
+    document.getElementById('cdHours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cdMins').textContent = String(m).padStart(2,'0');
+    document.getElementById('cdSecs').textContent = String(s).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // save finished page as standalone file
+  document.getElementById('saveBtn').addEventListener('click', ()=>{
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+    clone.querySelectorAll('.edit-hint, .save-wrap').forEach(el=>el.remove());
+    
+    const htmlOut = '<!DOCTYPE html>\n' + clone.outerHTML;
+    const blob = new Blob([htmlOut], {type:'text/html'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'happy-anniversary.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+</script>
+
+
+
+</body></html>
